@@ -1,0 +1,50 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Перенос настроек Dota 2" Width="760" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Ground}" Foreground="{DynamicResource Bone}"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <StackPanel Margin="28,24,28,26">
+        <TextBlock Text="Перенос настроек Dota 2" FontFamily="{DynamicResource Display}" FontSize="28" FontWeight="SemiBold"/>
+
+        <Grid Margin="0,22,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="52"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Откуда" Style="{DynamicResource SectionTitle}"/>
+                <ListBox x:Name="SourceList" Height="194" BorderBrush="{DynamicResource Bone}"
+                         ItemTemplate="{DynamicResource AccountTemplate}" AutomationProperties.Name="Откуда"/>
+            </StackPanel>
+            <Path Grid.Column="1" Data="M 0 8 H 26 M 18 0 L 26 8 L 18 16" Stroke="{DynamicResource Muted}" StrokeThickness="2"
+                  HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,32,0,0"/>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Куда" Style="{DynamicResource SectionTitle}"/>
+                <ListBox x:Name="TargetList" Height="194" BorderBrush="{DynamicResource DireHover}"
+                         ItemTemplate="{DynamicResource AccountTemplate}" AutomationProperties.Name="Куда"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Что перенести" Style="{DynamicResource SectionTitle}" Margin="0,24,0,12"/>
+        <UniformGrid x:Name="GroupsPanel" Columns="2" Margin="0,0,-52,0"/>
+
+        <Border x:Name="StatusPanel" Margin="0,14,0,0" Padding="16,13" CornerRadius="6" Background="{DynamicResource Panel}">
+            <DockPanel>
+                <Button x:Name="StatusButton" DockPanel.Dock="Right" Style="{DynamicResource BaseButton}"
+                        Margin="16,0,0,0" VerticalAlignment="Center"/>
+                <Ellipse x:Name="StatusDot" DockPanel.Dock="Left" Width="9" Height="9" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center" LineHeight="20"
+                           AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+        </Border>
+
+        <DockPanel Margin="0,22,0,0" LastChildFill="False">
+            <Button x:Name="TransferButton" Style="{DynamicResource PrimaryButton}" MaxWidth="470">
+                <TextBlock x:Name="TransferLabel"/>
+            </Button>
+            <Button x:Name="BackupsButton" DockPanel.Dock="Right" Style="{DynamicResource BaseButton}"
+                    Content="Вернуть прежние настройки" VerticalAlignment="Center"/>
+        </DockPanel>
+    </StackPanel>
+</Window>

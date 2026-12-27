@@ -1,0 +1,16 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вернуть прежние настройки" Width="540" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource Ground}" Foreground="{DynamicResource Bone}"
+        FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+    <StackPanel Margin="24,22,24,24">
+        <TextBlock Text="Вернуть прежние настройки" FontFamily="{DynamicResource Display}" FontSize="22" FontWeight="SemiBold"/>
+        <ListBox x:Name="BackupList" Height="250" Margin="0,16,0,0" BorderBrush="{DynamicResource DireHover}"
+                 ItemTemplate="{DynamicResource BackupTemplate}" AutomationProperties.Name="Сохранённые копии"/>
+        <DockPanel Margin="0,18,0,0" LastChildFill="False">
+            <Button x:Name="RestoreButton" Style="{DynamicResource PrimaryButton}" Content="Вернуть"/>
+            <Button x:Name="FolderButton" DockPanel.Dock="Right" Style="{DynamicResource BaseButton}"
+                    Content="Открыть папку с копиями" VerticalAlignment="Center"/>
+        </DockPanel>
+    </StackPanel>
+</Window>
